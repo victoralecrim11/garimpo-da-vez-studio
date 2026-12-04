@@ -75,8 +75,12 @@ static void Run()
             throw new Exception("A aba Radar não contém as quatro ações principais.");
         var radarGrids=Traverse(window).OfType<DataGridView>()
             .Where(x=>x.Name is "TrendsSignalsGrid" or "TrendsMatchesGrid").ToArray();
-        if (radarGrids.Length!=2 || radarGrids.Any(x=>x.Width<150 || x.Height<150))
-            throw new Exception("As tabelas de tendências e oportunidades não estão visíveis.");
+        // Runners Windows sem monitor interativo podem fornecer dimensões 0
+        // apesar de todos os controles estarem criados e com Dock=Fill.
+        // Confere a estrutura sem depender de DPI/tamanho da tela virtual.
+        if (radarGrids.Length!=2 || radarGrids.Any(x=>x.Columns.Count<3 ||
+                x.Dock!=DockStyle.Fill || x.IsDisposed))
+            throw new Exception("As tabelas do Radar não foram construídas corretamente.");
         Console.WriteLine("11 verificações de layout, Radar de Tendências e abertura aprovadas.");
         window.Close();
     }
