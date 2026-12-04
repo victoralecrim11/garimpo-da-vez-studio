@@ -173,3 +173,12 @@ endpoints de marketplace, API do Pinterest e automação da interface do ChatGPT
 - [ ] Caso busca de anúncios esteja bloqueada, confirmar que nenhum anúncio falso ou comissão aparece.
 - [ ] Conferir que o SQLite anterior (produtos, imagens, rascunhos) foi preservado.
 - [ ] Validar que a barra de pesquisa da aba 08 não afeta as buscas da aba 07.
+
+## Layout responsivo da aba 08 — checklist
+
+- [ ] Na largura habitual do Studio, verificar que **Abrir Pinterest Trends** e **Abrir Google Trends** ficam totalmente visíveis e não invadem as tabelas.
+- [ ] Reduzir a largura da janela até o mínimo: conferir quatro ações em **duas linhas de dois botões**.
+- [ ] No modo compacto, o filtro de categoria deve ocupar a primeira linha e os dois atalhos devem ficar lado a lado na linha seguinte.
+- [ ] Conferir que as tabelas de tendências e produtos passam a ser apresentadas **uma abaixo da outra**, com rolagem disponível.
+- [ ] Ampliar novamente a janela e confirmar o retorno automático às duas colunas e quatro ações em uma linha.
+- [ ] Verificar que alterar o tamanho da janela não dispara uma coleta nem modifica o SQLite.

@@ -302,3 +302,14 @@ no computador em que o OAuth está configurado.
   https://trends.pinterest.com/?country=BR
 - Pinterest — diretrizes:
   https://policy.pinterest.com/pt-br/developer-guidelines
+
+## Layout responsivo do Radar (04/12/2026)
+
+O cabeçalho da aba **08 · Radar de Tendências** foi organizado em três áreas separadas: pesquisa, ações de coleta e opções de filtro. O filtro de categoria e os atalhos **Abrir Pinterest Trends** / **Abrir Google Trends** agora usam uma grade própria, com altura suficiente para não ficarem escondidos atrás das tabelas.
+
+- Em **janelas largas**, as quatro ações de coleta ficam lado a lado, os filtros ficam numa linha e as tabelas de tendências e produtos aparecem em duas colunas.
+- Em **janelas estreitas**, as ações aparecem em duas linhas de dois botões; o filtro ocupa a linha inteira e os dois atalhos ficam abaixo; as tabelas passam a ser empilhadas verticalmente.
+- O conteúdo possui altura mínima no modo compacto, para preservar a legibilidade e permitir rolagem vertical, em vez de comprimir as duas grades.
+- Redimensionar a janela não altera dados salvos, tendência selecionada, categoria escolhida ou permissões de API.
+
+Se os atalhos aparentarem estar cortados, confirme que você está usando o commit mais recente e reinicie o executável após `git pull`. O teste automático `Tests/LayoutSmoke` valida a disposição larga, a compacta e o retorno ao modo largo.
