@@ -20,13 +20,15 @@ public sealed partial class MainForm
     {
         var page = Page("08 · Radar de tendências");
         var root = new TableLayoutPanel{
-            Dock=DockStyle.Fill, BackColor=Surface, ColumnCount=1, RowCount=4,
-            Padding=new Padding(12)
+            Name="TrendsRootLayout", Dock=DockStyle.Fill, BackColor=Surface,
+            ColumnCount=1, RowCount=4, Padding=new Padding(12)
         };
         root.RowStyles.Add(new RowStyle(SizeType.Absolute,76));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute,126));
+        // A linha de filtros precisa reservar a altura INTEIRA dos botões.
+        // No layout original o FlowLayoutPanel recebia só 35px e recortava as ações.
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute,174));
         root.RowStyles.Add(new RowStyle(SizeType.Percent,100));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute,94));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute,84));
         page.Controls.Add(root);
 
         var heading=new TableLayoutPanel{Dock=DockStyle.Fill,RowCount=2,ColumnCount=1};
@@ -44,16 +46,25 @@ public sealed partial class MainForm
         },0,1);
         root.Controls.Add(heading,0,0);
 
-        var controls=new TableLayoutPanel{Dock=DockStyle.Fill,RowCount=3,ColumnCount=1};
-        controls.RowStyles.Add(new RowStyle(SizeType.Absolute,44));
-        controls.RowStyles.Add(new RowStyle(SizeType.Absolute,47));
+        var controls=new TableLayoutPanel{
+            Name="TrendsControlsLayout", Dock=DockStyle.Fill,RowCount=3,
+            ColumnCount=1,Margin=Padding.Empty,Padding=Padding.Empty,
+            BackColor=Surface
+        };
+        controls.RowStyles.Add(new RowStyle(SizeType.Absolute,48));
+        controls.RowStyles.Add(new RowStyle(SizeType.Absolute,58));
         controls.RowStyles.Add(new RowStyle(SizeType.Percent,100));
         _trendsFilter.PlaceholderText="Filtrar tendências por palavra, fonte ou categoria...";
         _trendsFilter.MaxLength=100;
         var search=CreateSearchControl(_trendsFilter);
         search.MaximumSize=new Size(650,50);
         controls.Controls.Add(search,0,0);
-        var toolbar=new TableLayoutPanel{Name="TrendsSourcesToolbar",Dock=DockStyle.Fill,RowCount=1,ColumnCount=4};
+        var toolbar=new TableLayoutPanel{
+            Name="TrendsSourcesToolbar",Dock=DockStyle.Fill,
+            RowCount=1,ColumnCount=4,BackColor=Surface,
+            Margin=Padding.Empty,Padding=Padding.Empty
+        };
+        toolbar.RowStyles.Add(new RowStyle(SizeType.Percent,100f));
         for(int i=0;i<4;i++)toolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,25f));
         AddAction(0,"Coletar Google Trends BR",async ()=>await FetchTrendsAsync("google"));
         AddAction(1,"Coletar Mercado Livre BR",async ()=>await FetchTrendsAsync("meli"));
@@ -61,22 +72,45 @@ public sealed partial class MainForm
         AddAction(3,"Importar termos CSV",async ()=>await ImportTrendsCsvAsync());
         controls.Controls.Add(toolbar,0,1);
 
-        var options=new FlowLayoutPanel{
-            Dock=DockStyle.Fill,WrapContents=false,BackColor=Surface
+        // Grid explícito: filtro e atalhos ficam em células próprias, sem corte
+        // vertical e sem depender de quebras imprevisíveis do FlowLayoutPanel.
+        var options=new TableLayoutPanel{
+            Name="TrendsOptionsRow",Dock=DockStyle.Fill,
+            ColumnCount=3,RowCount=1,BackColor=Surface,
+            Margin=Padding.Empty,Padding=Padding.Empty
         };
+        options.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,52f));
+        options.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,24f));
+        options.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,24f));
+        options.RowStyles.Add(new RowStyle(SizeType.Percent,100f));
         _trendsByCategory.Text="Filtrar Mercado Livre pela categoria selecionada na aba 02";
-        _trendsByCategory.AutoSize=true;
+        _trendsByCategory.AutoSize=false;
+        _trendsByCategory.Dock=DockStyle.Fill;
+        _trendsByCategory.Margin=new Padding(5,5,3,5);
+        _trendsByCategory.Font=new Font("Segoe UI",9f);
         _trendsByCategory.ForeColor=Muted;
         _trendsByCategory.BackColor=Surface;
-        options.Controls.Add(_trendsByCategory);
-        options.Controls.Add(ButtonOf("Abrir Pinterest Trends",()=>
-            OpenBrowserUrl("https://trends.pinterest.com/?country=BR"),false,185));
-        options.Controls.Add(ButtonOf("Abrir Google Trends",()=>
-            OpenBrowserUrl("https://trends.google.com/trending?geo=BR"),false,170));
+        var pinterestButton=ButtonOf("Abrir Pinterest Trends",()=>
+            OpenBrowserUrl("https://trends.pinterest.com/?country=BR"),false,185);
+        var googleButton=ButtonOf("Abrir Google Trends",()=>
+            OpenBrowserUrl("https://trends.google.com/trending?geo=BR"),false,170);
+        foreach(var button in new[]{pinterestButton,googleButton})
+        {
+            button.Dock=DockStyle.Fill;
+            button.Margin=new Padding(4,6,4,6);
+            button.Font=new Font("Segoe UI Semibold",9f);
+        }
+        options.Controls.Add(_trendsByCategory,0,0);
+        options.Controls.Add(pinterestButton,1,0);
+        options.Controls.Add(googleButton,2,0);
         controls.Controls.Add(options,0,2);
         root.Controls.Add(controls,0,1);
 
-        var content=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=2,RowCount=1};
+        var content=new TableLayoutPanel{
+            Name="TrendsDataRegion",Dock=DockStyle.Fill,ColumnCount=2,RowCount=1,
+            Margin=Padding.Empty,Padding=Padding.Empty,BackColor=Surface
+        };
+        content.RowStyles.Add(new RowStyle(SizeType.Percent,100f));
         content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,54f));
         content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,46f));
         root.Controls.Add(content,0,2);
@@ -89,16 +123,113 @@ public sealed partial class MainForm
         footer.RowStyles.Add(new RowStyle(SizeType.Absolute,35));
         footer.RowStyles.Add(new RowStyle(SizeType.Percent,100));
         _trendsStatus.ForeColor=Muted;_trendsStatus.Dock=DockStyle.Fill;
+        _trendsStatus.Margin=new Padding(4,6,4,2);
         _trendsStatus.Text="Coleta somente de fontes públicas/autorizadas. Pinterest: anotação manual, sem scraping.";
         _trendsStatus.AutoEllipsis=true;
         footer.Controls.Add(_trendsStatus,0,0);
         var note=new Label{
-            Dock=DockStyle.Fill,ForeColor=Muted,
+            Dock=DockStyle.Fill,ForeColor=Muted,Margin=new Padding(4,5,4,0),
             Text="Relevância = correspondência textual, NÃO previsão de vendas. Escolha um anúncio MLB real antes de divulgar.",
             AutoEllipsis=true
         };
         footer.Controls.Add(note,0,1);
         root.Controls.Add(footer,0,3);
+
+        // Compacto: reorganiza fontes em 2x2, opções em 2 linhas e tabelas
+        // verticalmente. Em telas maiores, preserva quatro ações e duas colunas.
+        bool? compactMode=null;
+        void ApplyResponsiveLayout()
+        {
+            if(page.ClientSize.Width<=0)return;
+            bool compact=page.ClientSize.Width<950;
+            if(compactMode==compact)return;
+            compactMode=compact;
+            root.SuspendLayout();
+            controls.SuspendLayout();
+            toolbar.SuspendLayout();
+            options.SuspendLayout();
+            content.SuspendLayout();
+            try
+            {
+                root.RowStyles[1].Height=compact?266:174;
+                root.MinimumSize=new Size(0,compact?930:0);
+                page.AutoScrollMinSize=new Size(0,compact?930:0);
+                controls.RowStyles[1].Height=compact?110:58;
+
+                var sourceButtons=toolbar.Controls.OfType<Button>().ToArray();
+                toolbar.Controls.Clear();
+                toolbar.ColumnStyles.Clear();
+                toolbar.RowStyles.Clear();
+                toolbar.ColumnCount=compact?2:4;
+                toolbar.RowCount=compact?2:1;
+                for(int i=0;i<toolbar.ColumnCount;i++)
+                    toolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100f/toolbar.ColumnCount));
+                for(int i=0;i<toolbar.RowCount;i++)
+                    toolbar.RowStyles.Add(new RowStyle(SizeType.Percent,100f/toolbar.RowCount));
+                for(int i=0;i<sourceButtons.Length;i++)
+                    toolbar.Controls.Add(sourceButtons[i],i%toolbar.ColumnCount,i/toolbar.ColumnCount);
+
+                options.Controls.Clear();
+                options.ColumnStyles.Clear();
+                options.RowStyles.Clear();
+                options.ColumnCount=compact?2:3;
+                options.RowCount=compact?2:1;
+                if(compact)
+                {
+                    options.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,50f));
+                    options.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,50f));
+                    options.RowStyles.Add(new RowStyle(SizeType.Percent,40f));
+                    options.RowStyles.Add(new RowStyle(SizeType.Percent,60f));
+                    options.Controls.Add(_trendsByCategory,0,0);
+                    options.SetColumnSpan(_trendsByCategory,2);
+                    options.Controls.Add(pinterestButton,0,1);
+                    options.Controls.Add(googleButton,1,1);
+                }
+                else
+                {
+                    options.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,52f));
+                    options.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,24f));
+                    options.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,24f));
+                    options.RowStyles.Add(new RowStyle(SizeType.Percent,100f));
+                    options.Controls.Add(_trendsByCategory,0,0);
+                    options.Controls.Add(pinterestButton,1,0);
+                    options.Controls.Add(googleButton,2,0);
+                }
+
+                content.Controls.Clear();
+                content.ColumnStyles.Clear();
+                content.RowStyles.Clear();
+                content.ColumnCount=compact?1:2;
+                content.RowCount=compact?2:1;
+                if(compact)
+                {
+                    content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100f));
+                    content.RowStyles.Add(new RowStyle(SizeType.Percent,50f));
+                    content.RowStyles.Add(new RowStyle(SizeType.Percent,50f));
+                    content.Controls.Add(left,0,0);
+                    content.Controls.Add(right,0,1);
+                }
+                else
+                {
+                    content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,54f));
+                    content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,46f));
+                    content.RowStyles.Add(new RowStyle(SizeType.Percent,100f));
+                    content.Controls.Add(left,0,0);
+                    content.Controls.Add(right,1,0);
+                }
+            }
+            finally
+            {
+                content.ResumeLayout(true);
+                options.ResumeLayout(true);
+                toolbar.ResumeLayout(true);
+                controls.ResumeLayout(true);
+                root.ResumeLayout(true);
+            }
+        }
+
+        page.SizeChanged+=(_,_)=>ApplyResponsiveLayout();
+        page.HandleCreated+=(_,_)=>ApplyResponsiveLayout();
 
         _trendsFilter.TextChanged+=(_,_)=>RefreshTrendsList();
         _trendsGrid.SelectionChanged+=(_,_)=>RefreshTrendMatches();
@@ -110,8 +241,9 @@ public sealed partial class MainForm
         {
             var button=ButtonOf(title,action,column==0,155);
             button.Dock=DockStyle.Fill;
-            button.Margin=new Padding(4);
+            button.Margin=new Padding(4,5,4,5);
             button.Font=new Font("Segoe UI Semibold",9f);
+            button.MinimumSize=new Size(0,36);
             toolbar.Controls.Add(button,column,0);
         }
     }
