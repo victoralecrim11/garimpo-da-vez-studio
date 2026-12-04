@@ -312,4 +312,4 @@ O cabeçalho da aba **08 · Radar de Tendências** foi organizado em três área
 - O conteúdo possui altura mínima no modo compacto, para preservar a legibilidade e permitir rolagem vertical, em vez de comprimir as duas grades.
 - Redimensionar a janela não altera dados salvos, tendência selecionada, categoria escolhida ou permissões de API.
 
-Se os atalhos aparentarem estar cortados, confirme que você está usando o commit mais recente e reinicie o executável após `git pull`. O teste automático `Tests/LayoutSmoke` valida a disposição larga, a compacta e o retorno ao modo largo.
+Se os atalhos aparentarem estar cortados, confirme que você está usando o commit mais recente e reinicie o executável após `git pull`. O teste automático `Tests/LayoutSmoke` valida a consistência dos modos de acordo com a largura realmente disponível; a troca entre modos deve ser confirmada também pelo checklist manual, pois runners Windows sem monitor podem permanecer no modo compacto.
