@@ -155,3 +155,21 @@ endpoints de marketplace, API do Pinterest e automação da interface do ChatGPT
 - [ ] Abrir a aba 03, clicar no quadro vazio e verificar o Explorer; cancelar sem criar produto.
 - [ ] Escolher imagem JPG/PNG válida: exibição atualizada nas abas 01 e 03; verificar se o arquivo foi salvo só após validação.
 - [ ] Verificar que um `permalink` oficial aparece no campo URL original, nunca é classificado como link de afiliado.
+
+## 08 · Radar de Tendências — roteiro de homologação
+
+- [ ] Abrir a oitava aba no Studio e confirmar alinhamento das duas tabelas e botões.
+- [ ] Clicar **Coletar Google Trends BR** e observar resultados reais do RSS sem OAuth.
+- [ ] Repetir a consulta: termos iguais da mesma fonte não criam duplicatas.
+- [ ] Selecionar a primeira tendência e verificar produtos do catálogo nacional ou mensagem de ausência.
+- [ ] Confirmar que tendências de notícias/esportes podem não ter produtos relacionados.
+- [ ] Configurar a pasta Python na aba 02 e clicar **Coletar Mercado Livre BR**; conferir grupos 10/20/20 se a API autorizar.
+- [ ] Selecionar categoria oficial na aba 02 e repetir a coleta com filtro de categoria.
+- [ ] Simular HTTP 401/403: erro visível e funcionamento independente da coleta Google/manual.
+- [ ] Registrar termo do Pinterest manualmente; verificar que não há métricas ou dados raspados.
+- [ ] Importar CSV `Termo;Observação`, reimportar e confirmar deduplicação.
+- [ ] Selecionar um termo que tenha correspondência no catálogo e clicar Usar produto; conferir aba 01.
+- [ ] Clicar Buscar anúncios BR, selecionar anúncio MLB real e conferir URL pública com ID, sem link de afiliado criado.
+- [ ] Caso busca de anúncios esteja bloqueada, confirmar que nenhum anúncio falso ou comissão aparece.
+- [ ] Conferir que o SQLite anterior (produtos, imagens, rascunhos) foi preservado.
+- [ ] Validar que a barra de pesquisa da aba 08 não afeta as buscas da aba 07.

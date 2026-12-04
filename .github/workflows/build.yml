@@ -14,6 +14,8 @@ jobs:
           python-version: '3.12'
       - name: Python bridge contract tests (offline)
         run: python -m unittest discover -s integration/tests -v
+      - name: Testar coletor de tendências offline (Google RSS / MeLi)
+        run: python -m unittest integration.tests.test_trends_bridge -v
       - name: Validar o gerador de CSV histórico sem acessar a rede
         run: python -m unittest discover -s tools/catalogo -p "test_*.py" -v
   build:
@@ -33,6 +35,8 @@ jobs:
         run: dotnet run --project Tests/InputValidation/InputValidationTests.csproj -c Release
       - name: Verify product suggestion text in WinForms
         run: dotnet run --project Tests/SuggestionDisplay/SuggestionDisplayTests.csproj -c Release
+      - name: Validar radar, deduplicação e correspondência de tendências
+        run: dotnet run --project Tests/Trends/TrendsTests.csproj -c Release
       - name: Test hybrid catalog CSV, Excel and SQLite
         run: dotnet run --project Tests/Catalog/CatalogTests.csproj -c Release
       - name: Verificar abertura e layout responsivo do WinForms

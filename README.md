@@ -232,3 +232,13 @@ Acesse **[Como baixar e importar a amostra MeLi 2019](Docs/catalogo-publico-meli
 - A prévia de imagens remotas vem apenas de HTTPS `*.mlstatic.com`, com limites de tamanho e verificação de validade de conteúdo. Quando não houver URL de imagem ou a API negar acesso, a tela informa que a imagem não está disponível em vez de inventar uma miniatura.
 
 **Verificação:** além dos testes do adaptador Python e do banco SQLite, há um smoke test que abre a janela WinForms, verifica o divisor responsivo, as abas e a foto clicável. O uso real com OAuth e os arquivos locais da conta deve ser homologado na máquina Windows antes de publicação comercial.
+
+## 08 · Radar de Tendências (Brasil)
+
+A nova aba **08 · Radar de tendências** combina as pesquisas em alta do **Google Trends Brasil (RSS público)**, as tendências oficiais do **Mercado Livre Brasil (OAuth, quando autorizado)** e **palavras-chave que você registra manualmente ao consultar o Pinterest Trends**. Também permite importar termos de CSV.
+
+As tendências são mantidas separadamente no SQLite; o painel associa os termos a produtos do catálogo híbrido sem tratar relevância textual como volume de vendas. Você pode abrir o produto para revisão ou buscar anúncios MLB individuais pela API com seleção humana. Não há scraping automático nem publicação de Pins no Pinterest.
+
+**Guia completo:** [Como configurar, importar dados, analisar tendências e preparar um Pin](Docs/radar-tendencias.md). O guia cobre pré-requisitos, autenticação, filtros por categoria, uso de CSV, validação de anúncios e solução de erros 401/403.
+
+**Arquivo de exemplo:** [exemplos/radar-termos-exemplo.csv](exemplos/radar-termos-exemplo.csv); os termos são apenas demonstrativos.
