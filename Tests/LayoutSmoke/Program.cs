@@ -25,7 +25,7 @@ static void Run()
         if (split.Panel1.Width < 280 || split.Panel2.Width < 650)
             throw new Exception($"Painéis fora dos limites após redimensionamento: {split.Panel1.Width}/{split.Panel2.Width}");
         var tabs = Traverse(window).OfType<TabControl>().Single();
-        if (tabs.TabCount != 7) throw new Exception("Abas do Studio alteradas.");
+        if (tabs.TabCount != 8) throw new Exception("Abas do Studio alteradas.");
         var imagePicker = Traverse(window).OfType<PictureBox>()
             .SingleOrDefault(x=>x.AccessibleName=="Selecionar foto de referência");
         if (imagePicker is null || imagePicker.Cursor != Cursors.Hand)
@@ -66,7 +66,18 @@ static void Run()
                                  x.Text == "\uE721" && x.Width >= 25 && x.Height >= 25);
         if (searchIcon is null)
             throw new Exception("Ícone da lupa ausente ou comprimido na pesquisa.");
-        Console.WriteLine("9 verificações de layout, busca visível e abertura aprovadas.");
+        tabs.SelectedIndex = 7;
+        Application.DoEvents();
+        var radarToolbar=Traverse(window).OfType<TableLayoutPanel>()
+            .SingleOrDefault(x=>x.Name=="TrendsSourcesToolbar");
+        if (radarToolbar is null || radarToolbar.ColumnCount!=4 ||
+            radarToolbar.Controls.OfType<Button>().Count()!=4)
+            throw new Exception("A aba Radar não contém as quatro ações principais.");
+        var radarGrids=Traverse(window).OfType<DataGridView>()
+            .Where(x=>x.Name is "TrendsSignalsGrid" or "TrendsMatchesGrid").ToArray();
+        if (radarGrids.Length!=2 || radarGrids.Any(x=>x.Width<150 || x.Height<150))
+            throw new Exception("As tabelas de tendências e oportunidades não estão visíveis.");
+        Console.WriteLine("11 verificações de layout, Radar de Tendências e abertura aprovadas.");
         window.Close();
     }
     finally {try{Directory.Delete(directory,true);}catch(IOException){}}

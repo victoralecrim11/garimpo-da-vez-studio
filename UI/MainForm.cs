@@ -79,6 +79,7 @@ public sealed partial class MainForm : Form
     {
         _repository = repository;
         _catalog.Initialize();
+        _trends.Initialize();
         Text = "Garimpo da Vez Studio · Produtos e Pins";
         Width = 1440;
         Height = 900;
@@ -216,6 +217,7 @@ public sealed partial class MainForm : Form
         _tabs.TabPages.Add(BuildPinTab());
         _tabs.TabPages.Add(BuildHistoryTab());
         _tabs.TabPages.Add(BuildCatalogTab());
+        _tabs.TabPages.Add(BuildTrendsTab());
     }
 
     private TabPage BuildProductTab()
